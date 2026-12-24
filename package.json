@@ -1,0 +1,10 @@
+{
+  "name": "url-lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inspect a URL for common phishing and red-flag patterns in the browser",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

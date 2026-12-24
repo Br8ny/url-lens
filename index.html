@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Lens — inspect a URL for red flags</title>
+  <meta name="description" content="Check a link for common phishing and URL red flags. Runs entirely in your browser; nothing is sent anywhere.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true">⌕</span>
+        URL Lens
+      </a>
+      <h1>Inspect a link before you click it.</h1>
+      <p class="lede">Paste any address and URL Lens flags common red flags such as embedded credentials, IP hosts, Punycode, suspicious ports and heavy encoding. It runs locally in your browser and never sends the URL to a server.</p>
+    </header>
+
+    <form id="inspect-form" autocomplete="off">
+      <div class="input-row">
+        <label class="sr-only" for="url" style="position:absolute;left:-9999px">URL to inspect</label>
+        <input id="url" name="url" type="url" inputmode="url" spellcheck="false"
+               placeholder="https://example.com/path?x=1" required>
+        <button type="submit">Inspect</button>
+      </div>
+      <p class="hint">Try <code>https://example.com</code> or something suspicious like <code>https://user:pass@example.com</code>.</p>
+    </form>
+
+    <section id="output" hidden aria-live="polite">
+      <p id="summary" class="summary empty"></p>
+      <div id="flags" class="flags"></div>
+      <div id="details"></div>
+      <div class="actions">
+        <button id="copy" type="button" class="secondary">Copy report</button>
+      </div>
+    </section>
+
+    <p class="note">
+      <strong>Please note:</strong> URL Lens checks common patterns only. It does not scan for malware,
+      verify a domain's reputation, or prove a site is safe. Treat every link with caution and
+      confirm the domain visually before entering any information.
+    </p>
+
+    <footer>
+      URL Lens · <a href="https://github.com/Br8ny/url-lens">Source on GitHub</a> · Free and open source
+    </footer>
+  </main>
+
+  <script src="assets/lens.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
