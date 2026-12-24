@@ -21,11 +21,11 @@
     <form id="inspect-form" autocomplete="off">
       <div class="input-row">
         <label class="sr-only" for="url" style="position:absolute;left:-9999px">URL to inspect</label>
-        <input id="url" name="url" type="url" inputmode="url" spellcheck="false"
-               placeholder="https://example.com/path?x=1" required>
+        <textarea id="url" name="url" rows="3" spellcheck="false"
+                  placeholder="https://example.com/path?x=1&#10;One link per line for batch mode" required></textarea>
         <button type="submit">Inspect</button>
       </div>
-      <p class="hint">Try <code>https://example.com</code> or something suspicious like <code>https://user:pass@example.com</code>.</p>
+      <p class="hint">Try <code>https://example.com</code> or something suspicious like <code>https://user:pass@example.com</code>. Paste several links, one per line, for batch mode.</p>
     </form>
 
     <section id="output" hidden aria-live="polite">
@@ -33,7 +33,7 @@
       <div id="flags" class="flags"></div>
       <div id="details"></div>
       <div class="actions">
-        <button id="copy" type="button" class="secondary">Copy report</button>
+        <button id="copy" type="button" class="secondary" hidden>Copy report</button>
       </div>
     </section>
 

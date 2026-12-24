@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { analyzeUrl } = require('../assets/lens.js');
+const { analyzeUrl, splitLinks } = require('../assets/lens.js');
 
 test('plain HTTPS URL has no red flags', () => {
   const r = analyzeUrl('https://example.com/path?x=1');
@@ -68,6 +68,12 @@ test('redirect parameter pointing elsewhere gets a warning', () => {
 test('empty and invalid input are errors', () => {
   assert.equal(analyzeUrl('').ok, false);
   assert.equal(analyzeUrl('not a url with spaces').ok, false);
+});
+
+test('splitLinks handles newlines and blank lines', () => {
+  assert.deepEqual(splitLinks(' a \n\n b \r\n '), ['a', 'b']);
+  assert.deepEqual(splitLinks(''), []);
+  assert.deepEqual(splitLinks('  https://example.com  '), ['https://example.com']);
 });
 
 test('non-web scheme is critical', () => {

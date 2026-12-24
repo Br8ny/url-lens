@@ -64,6 +64,10 @@
     return null;
   }
 
+  function splitLinks(text) {
+    return String(text || '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  }
+
   function analyzeUrl(input) {
     const trimmed = String(input || '').trim();
     if (!trimmed) return { ok: false, error: 'Enter a URL to inspect.' };
@@ -170,7 +174,7 @@
     };
   }
 
-  const api = { analyzeUrl };
+  const api = { analyzeUrl, splitLinks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.UrlLens = api;
 })(typeof window !== 'undefined' ? window : globalThis);
