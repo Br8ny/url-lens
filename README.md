@@ -38,6 +38,19 @@ Results are grouped into **Critical**, **Warning** and **Info**, with a short
 plain-language explanation for each. A **Copy report** button exports a
 text summary you can paste into a chat or ticket.
 
+## Batch mode
+
+Paste several links, one per line, into the same box. URL Lens inspects each
+one and shows a table with the result per link plus the individual flags.
+Use **Details** on a row to inspect that link in full, and **Copy report** to
+export the whole batch as text.
+
+## Quiz
+
+Open `quiz.html` for a short multiple-choice quiz on common URL tricks. Each
+answer gets a plain-language explanation, and the final screen shows your
+score. It is educational, not a security assessment.
+
 ## Privacy
 
 URL Lens makes no network requests. It is a static page plus a small script;
@@ -57,11 +70,16 @@ Use it as one more layer of caution, not as proof.
 
 ```
 url-lens/
-  index.html          page shell
+  index.html          page shell (single + batch inspection)
+  quiz.html           interactive red-flag quiz
   assets/lens.js      pure inspection logic (browser + Node)
-  assets/app.js       UI wiring
-  assets/style.css    styling
-  tests/lens.test.js  node:test suite
+  assets/app.js       inspection UI, including batch mode
+  assets/style.css    inspection page styling
+  assets/quiz.js      quiz UI
+  assets/quiz-data.js quiz questions (shared with tests)
+  assets/quiz.css     quiz styling
+  tests/lens.test.js  node:test suite for URL checks
+  tests/quiz.test.js  quiz data integrity tests
   package.json        test script
 ```
 
